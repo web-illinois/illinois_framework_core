@@ -47,6 +47,12 @@ settings:
       value: il-icon-comment
       label: Comment
     -
+      value: clock
+      label: Clock
+    -
+      value: corn
+      label: Corn
+    -
       value: il-icon-directory
       label: Directory
     -
@@ -55,6 +61,9 @@ settings:
     -
       value: il-icon-donor
       label: Donor
+    -
+      value: edit
+      label: Edit
     -
       value: il-icon-email
       label: Email
@@ -68,11 +77,17 @@ settings:
       value: faq
       label: Faq
     -
+      value: farmhouse
+      label: Farmhouse
+    -
       value: il-icon-favorite
       label: Favorite
     -
       value: flickr
       label: Flickr
+    -
+      value: food
+      label: Food
     -
       value: il-icon-give-gift
       label: Gift
@@ -116,8 +131,14 @@ settings:
       value: mastodon
       label: Mastodon
     -
+      value: money
+      label: Money
+    -
       value: il-icon-more
       label: More
+    -
+      value: mug
+      label: Mug
     -
       value: il-icon-news
       label: News
@@ -152,17 +173,26 @@ settings:
       value: play
       label: Play
     -
+      value: podcast
+      label: Podcast
+    -
       value: il-icon-program-of-study
       label: 'Program of study'
     -
       value: reddit
       label: Reddit
     -
+      value: refresh
+      label: Refresh
+    -
       value: il-icon-research
       label: Research
     -
       value: il-icon-resources
       label: Resources
+    -
+      value: rss
+      label: RSS
     -
       value: il-icon-safety
       label: Safety
@@ -205,6 +235,9 @@ settings:
     -
       value: il-icon-trash
       label: Trash
+    -
+      value: truck
+      label: Truck
     -
       value: il-icon-unit
       label: Unit

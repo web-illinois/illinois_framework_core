@@ -223,3 +223,82 @@ function illinois_framework_core_update_10604() {
 
   return t('Replaced gray image gallery backgrounds with white.');
 }
+
+
+
+/**
+ * Rename Big Button background values to Toolkit theme names.
+ */
+function illinois_framework_core_update_10606() {
+  $field_storage = \Drupal\field\Entity\FieldStorageConfig::loadByName('paragraph', 'field_bb_background');
+  if (!$field_storage) {
+    return t('The Big Button background field does not exist.');
+  }
+
+  $value_map = [
+    'illiniblue' => 'blue',
+    'illiniorange' => 'orange',
+    'bluegradient' => 'blue-gradient',
+    'orangegradient' => 'orange-gradient',
+  ];
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $mapping = $storage->getTableMapping([$field_storage]);
+  $column = $mapping->getFieldColumnName($field_storage, 'value');
+  $database = \Drupal::database();
+  $updated = 0;
+
+  // Migrate all translations and revisions before removing allowed values.
+  foreach ([
+    $mapping->getDedicatedDataTableName($field_storage),
+    $mapping->getDedicatedRevisionTableName($field_storage),
+  ] as $table) {
+    if (!$database->schema()->tableExists($table)) {
+      continue;
+    }
+    foreach ($value_map as $old => $new) {
+      $updated += $database->update($table)
+        ->fields([$column => $new])
+        ->condition($column, $old)
+        ->execute();
+    }
+  }
+
+  $allowed_values = [
+    'white' => 'White',
+    'blue' => 'Blue',
+    'orange' => 'Orange',
+    'blue-gradient' => 'Blue Gradient',
+    'orange-gradient' => 'Orange Gradient',
+    'gray' => 'Gray',
+  ];
+  if ($field_storage->getSetting('allowed_values') !== $allowed_values) {
+    $field_storage->setSetting('allowed_values', $allowed_values)->save();
+  }
+
+  // Preserve the chosen default while renaming its stored value.
+  foreach ($field_storage->getBundles() as $bundle) {
+    $field = \Drupal\field\Entity\FieldConfig::loadByName('paragraph', $bundle, 'field_bb_background');
+    if (!$field) {
+      continue;
+    }
+    $defaults = $field->getDefaultValueLiteral();
+    if (!is_array($defaults)) {
+      continue;
+    }
+    $default_changed = FALSE;
+    foreach ($defaults as &$item) {
+      if (isset($item['value'], $value_map[$item['value']])) {
+        $item['value'] = $value_map[$item['value']];
+        $default_changed = TRUE;
+      }
+    }
+    unset($item);
+    if ($default_changed) {
+      $field->setDefaultValue($defaults)->save();
+    }
+  }
+
+  $storage->resetCache();
+  \Drupal::entityTypeManager()->getViewBuilder('paragraph')->resetCache();
+  return t('Updated @count Big Button background value(s), options, and field defaults.', ['@count' => $updated]);
+}

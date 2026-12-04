@@ -23,24 +23,6 @@ targetEntityType: media
 bundle: image
 mode: news_thumbnail
 content:
-  field_if_media_image_caption:
-    type: string
-    label: visually_hidden
-    settings:
-      link_to_entity: false
-      link_rel: canonical
-    third_party_settings: {  }
-    weight: 2
-    region: content
-  field_if_media_image_credit:
-    type: string
-    label: visually_hidden
-    settings:
-      link_to_entity: false
-      link_rel: canonical
-    third_party_settings: {  }
-    weight: 3
-    region: content
   field_media_image:
     type: image
     label: visually_hidden
@@ -54,6 +36,8 @@ content:
     region: content
 hidden:
   created: true
+  field_if_media_image_caption: true
+  field_if_media_image_credit: true
   name: true
   thumbnail: true
   uid: true

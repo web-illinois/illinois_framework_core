@@ -1,0 +1,21 @@
+uuid: 910d0402-08ae-4ea9-a318-676d7111cc55
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_shade
+    - paragraphs.paragraphs_type.hero
+  module:
+    - options
+id: paragraph.hero.field_shade
+field_name: field_shade
+entity_type: paragraph
+bundle: hero
+label: Shade
+description: 'Full will add a tint overlay on top of your entire image, so that the text is more readable. Directional will apply a gradient in the direction that you text is aligned.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

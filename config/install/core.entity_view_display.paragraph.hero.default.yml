@@ -3,11 +3,13 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.hero.field_font
     - field.field.paragraph.hero.field_hero_alignment
     - field.field.paragraph.hero.field_hero_background
     - field.field.paragraph.hero.field_hero_button
     - field.field.paragraph.hero.field_hero_image
     - field.field.paragraph.hero.field_hero_title
+    - field.field.paragraph.hero.field_shade
     - image.style.hero_image
     - paragraphs.paragraphs_type.hero
   module:

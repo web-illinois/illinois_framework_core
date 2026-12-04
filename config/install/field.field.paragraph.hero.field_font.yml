@@ -1,0 +1,21 @@
+uuid: 151694b1-63a2-4f19-87ea-d5b6ff5c9267
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_font
+    - paragraphs.paragraphs_type.hero
+  module:
+    - options
+id: paragraph.hero.field_font
+field_name: field_font
+entity_type: paragraph
+bundle: hero
+label: Font
+description: 'Heading will use the Montserrat font, the same font used for the page titles'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

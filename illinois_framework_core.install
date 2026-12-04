@@ -258,7 +258,11 @@ function illinois_framework_core_update_10605() {
 
   $allowed_values = [];
   foreach ($field_storage->getSetting('allowed_values') as $value => $label) {
-    $allowed_values[$value_map[$value] ?? $value] = $label;
+    $allowed_values[$value_map[$value] ?? $value] = match ([$value, $label]) {
+      ['illiniblue', 'Illini Blue'] => 'Blue',
+      ['illiniorange', 'Illini Orange'] => 'Orange',
+      default => $label,
+    };
   }
   $field_storage->setSetting('allowed_values', $allowed_values)->save();
 

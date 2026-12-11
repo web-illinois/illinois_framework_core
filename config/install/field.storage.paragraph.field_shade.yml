@@ -1,0 +1,27 @@
+uuid: daaf325a-fcf7-4b15-b309-704d8cbe10ba
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_shade
+field_name: field_shade
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: full
+      label: full
+    -
+      value: directional
+      label: directional
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

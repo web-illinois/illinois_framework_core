@@ -20,50 +20,62 @@ targetEntityType: paragraph
 bundle: hero
 mode: default
 content:
+  field_font:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_hero_alignment:
+    type: options_select
     weight: 1
+    region: content
     settings: {  }
     third_party_settings: {  }
-    type: options_select
-    region: content
   field_hero_background:
+    type: options_select
     weight: 0
+    region: content
     settings: {  }
     third_party_settings: {  }
-    type: options_select
-    region: content
   field_hero_button:
-    weight: 4
+    type: link_default
+    weight: 6
+    region: content
     settings:
       placeholder_url: ''
       placeholder_title: ''
     third_party_settings: {  }
-    type: link_default
-    region: content
   field_hero_image:
-    weight: 3
+    type: image_widget_crop
+    weight: 5
+    region: content
     settings:
-      show_crop_area: true
-      show_default_crop: true
-      warn_multiple_usages: true
+      progress_indicator: throbber
       preview_image_style: thumbnail
       crop_preview_image_style: crop_thumbnail
       crop_list:
         - 3_2_ratio
       crop_types_required:
         - 3_2_ratio
-      progress_indicator: throbber
+      warn_multiple_usages: true
+      show_crop_area: true
+      show_default_crop: true
     third_party_settings: {  }
-    type: image_widget_crop
-    region: content
   field_hero_title:
-    weight: 2
+    type: string_textfield
+    weight: 4
+    region: content
     settings:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-    type: string_textfield
+  field_shade:
+    type: options_select
+    weight: 2
     region: content
+    settings: {  }
+    third_party_settings: {  }
 hidden:
   created: true
   status: true

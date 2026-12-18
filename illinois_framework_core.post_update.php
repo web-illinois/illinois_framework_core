@@ -348,3 +348,39 @@ function illinois_framework_core_post_update_image_gallery_remove_colorbox() {
 
   return t('Updated the image gallery formatter and uninstalled Colorbox.');
 }
+
+/**
+ * Renames stored Big Button backgrounds from illiniblue to blue.
+ *
+ * Run database updates before importing the new allowed values with Config
+ * Distro. Drupal cannot remove an allowed value that is still in use.
+ */
+function illinois_framework_core_post_update_big_button_background_blue() {
+  $definition = \Drupal::entityDefinitionUpdateManager()->getFieldStorageDefinition('field_bb_background', 'paragraph');
+  if (!$definition) {
+    return t('The Big Button background field does not exist.');
+  }
+
+  $entity_type_manager = \Drupal::entityTypeManager();
+  $storage = $entity_type_manager->getStorage('paragraph');
+  $mapping = $storage->getTableMapping();
+  $column = $mapping->getFieldColumnName($definition, 'value');
+  $database = \Drupal::database();
+  $updated = 0;
+
+  // Update every translation and revision without creating new revisions.
+  foreach ([
+    $mapping->getDedicatedDataTableName($definition),
+    $mapping->getDedicatedRevisionTableName($definition),
+  ] as $table) {
+    $updated += $database->update($table)
+      ->fields([$column => 'blue'])
+      ->condition($column, 'illiniblue')
+      ->execute();
+  }
+
+  $storage->resetCache();
+  $entity_type_manager->getViewBuilder('paragraph')->resetCache();
+
+  return t('Updated @count stored Big Button background value(s) from illiniblue to blue.', ['@count' => $updated]);
+}
